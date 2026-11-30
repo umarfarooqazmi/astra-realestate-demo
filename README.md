@@ -37,15 +37,15 @@ Or import the GitHub repo at https://vercel.com/new — every push to `main` the
 ```
 src/
   config/site.config.ts   ← brand, theme tokens, fonts, contact, WhatsApp templates, toggles, ALL copy
-  data/                   ← projects, amenities, testimonials, company (team, milestones, awards, banks, FAQs), gallery
+  data/                   ← projects, amenities, testimonials, company (team, milestones, awards, FAQs), gallery
   types.ts                ← Project / FloorPlan / Hotspot types
-  lib/utils.ts            ← WhatsApp/tel links, ₹ formatting, EMI maths, 3D capability checks, theme injection
+  lib/utils.ts            ← WhatsApp/tel links, ₹ formatting, 3D capability checks, theme injection
   lib/smooth.ts           ← Lenis + GSAP ScrollTrigger setup
   three/                  ← Scene3D, ScrollCameraRig, Hotspot, Loader3D, SiteModel (procedural architecture), HeroScene, ProjectScene
   components/             ← HeroScroll, ProjectModelSection, WhatsApp/Call/SiteVisit buttons, MobileActionBar,
-                            CTASection, ProjectCard, StatusBadge, AmenityGrid, FloorPlanTabs, EMICalculator,
+                            CTASection, ProjectCard, StatusBadge, AmenityGrid, FloorPlanTabs,
                             Lightbox, BrochureGate, SectionHeading, Nav, Footer, Seo, primitives (Img, Reveal, Tilt…)
-  pages/                  ← Home, Projects, ProjectDetail, About, Amenities, HomeLoans, NRI, Gallery, Testimonials, Contact, Credits, NotFound
+  pages/                  ← Home, Projects, ProjectDetail, About, Amenities, NRI, Gallery, Testimonials, Contact, Credits, NotFound
 public/
   images/{hero,projects/<slug>,interiors,amenities,floorplans,location,office,gallery}/
   brochures/<slug>.pdf
@@ -59,10 +59,8 @@ scripts/                  ← image optimiser, floor-plan SVG + brochure PDF gen
 |---|---|
 | `enable3D` | No WebGL anywhere — hero becomes a parallax image sequence, project 3D becomes image + hotspot list |
 | `showPrices` | Prices, budget filter and price sorts hidden |
-| `showEMICalculator` | `/home-loans` 404s, nav link and project EMI sections hidden |
 | `showNRISection` | `/nri` 404s, nav link hidden |
 | `showCompletedProjects` | Completed projects removed from listings, filters, gallery, footer and About |
-| `showPartnerBanks` | Bank strip on Home and Home Loans hidden |
 | `showTestimonials` | `/testimonials` 404s, Home section and nav link hidden |
 
 3D is also skipped automatically when WebGL is missing, `prefers-reduced-motion` is set, or the device looks
@@ -86,7 +84,7 @@ low-end (`deviceMemory < 3`, `< 4` CPU cores or Save-Data). Append `?3d=0` / `?3
   Draco decoding uses drei's default decoder CDN; to self-host, copy the decoder to `public/draco/` and pass the path to `useGLTF` in `src/three/SiteModel.tsx`.
 - **Hotspots:** `hotspots: [{ id, label, position: [x, y, z], scrollPoint: 0–1, target: 'amenities' }]`.
   `scrollPoint` is how far through the 3D section the label appears; `target` is a section id on the page
-  (`overview`, `highlights`, `amenities`, `floor-plans`, `location`, `specifications`, `emi`).
+  (`overview`, `highlights`, `amenities`, `floor-plans`, `location`, `specifications`).
 - The home hero camera path lives in `src/three/HeroScene.tsx` (`desktopKeys` / `mobileKeys`).
 
 ## Rebrand for a new client — checklist
@@ -96,10 +94,10 @@ low-end (`deviceMemory < 3`, `< 4` CPU cores or Save-Data). Append `?3d=0` / `?3
 - [ ] `site.theme.colors` (hex) and `site.theme.fonts` (+ Google Fonts URL)
 - [ ] `site.contact`: phone, WhatsApp number (digits, with country code), email, address, hours, map embed + directions URLs, socials
 - [ ] `site.whatsappTemplates`: wording of every pre-filled message
-- [ ] `site.home`, `site.about`, `site.nri`, `site.homeLoans`, `site.footer`, `site.seo` copy (incl. `seo.siteUrl` and OG image)
+- [ ] `site.home`, `site.about`, `site.nri`, `site.footer`, `site.seo` copy (incl. `seo.siteUrl` and OG image)
 - [ ] `site.features` toggles
 - [ ] `src/data/projects.ts`: real projects, **real MahaRERA numbers**, prices, possession dates, map URLs
-- [ ] `src/data/company.ts`: team (initials cards), milestones, **verified** awards, partner banks, FAQs
+- [ ] `src/data/company.ts`: team (initials cards), milestones, **verified** awards, FAQs
 - [ ] `src/data/testimonials.ts`: real, consented testimonials
 - [ ] Replace all photos in `public/images/` (same filenames) and update `CREDITS.md` / `src/data/credits.json`
 - [ ] Replace brochures in `public/brochures/`
@@ -117,6 +115,12 @@ candidates included CGI renders, a villa with a sculpture, retail windows with m
 train platforms and a festival scene; one sea-link photo was cropped to remove a distant crowd.
 
 No neutral placeholders were needed. Floor plans are demo SVG diagrams; brochures are generated demo PDFs.
+
+## Halal-friendly by design
+
+The site deliberately has no home-loan, EMI, interest or partner-bank content. Payment is presented as
+interest-free, construction-linked instalments paid directly to the developer (see the FAQ on the Contact page).
+If you add financing content for a client, keep it free of interest-based products.
 
 ## Notes & limitations
 

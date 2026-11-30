@@ -9,7 +9,6 @@ import Icon from '../components/Icon';
 import Lightbox from '../components/Lightbox';
 import AmenityGrid from '../components/AmenityGrid';
 import FloorPlanTabs from '../components/FloorPlanTabs';
-import EMICalculator from '../components/EMICalculator';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModelSection from '../components/ProjectModelSection';
 import BrochureGate from '../components/BrochureGate';
@@ -209,13 +208,6 @@ export default function ProjectDetail() {
           </div>
         </section>
 
-        {/* EMI */}
-        {site.features.showEMICalculator && p.priceFrom && (
-          <section id="emi" aria-labelledby="emi-h" className="pb-20 md:pb-28">
-            <H id="emi">{t.sections.emi}</H>
-            <EMICalculator defaultAmount={Math.round((p.priceFrom * 0.8) / 100000) * 100000} />
-          </section>
-        )}
 
         {/* Disclaimer */}
         <section className="border-t border-line py-10 text-[12.5px] leading-relaxed text-mute">

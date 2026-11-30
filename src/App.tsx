@@ -12,7 +12,6 @@ const Projects = lazy(() => import('./pages/Projects'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const About = lazy(() => import('./pages/About'));
 const Amenities = lazy(() => import('./pages/Amenities'));
-const HomeLoans = lazy(() => import('./pages/HomeLoans'));
 const NRI = lazy(() => import('./pages/NRI'));
 const Gallery = lazy(() => import('./pages/Gallery'));
 const Testimonials = lazy(() => import('./pages/Testimonials'));
@@ -59,7 +58,6 @@ export default function App() {
               <Route path="/projects/:slug" element={r(<ProjectDetail />)} />
               <Route path="/about" element={r(<About />)} />
               <Route path="/amenities" element={r(<Amenities />)} />
-              <Route path="/home-loans" element={r(<Gate feature="showEMICalculator"><HomeLoans /></Gate>)} />
               <Route path="/nri" element={r(<Gate feature="showNRISection"><NRI /></Gate>)} />
               <Route path="/gallery" element={r(<Gallery />)} />
               <Route path="/testimonials" element={r(<Gate feature="showTestimonials"><Testimonials /></Gate>)} />

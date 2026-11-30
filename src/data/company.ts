@@ -24,13 +24,10 @@ export const awards = [
   { year: '2021', title: 'Excellence in Construction Safety', by: 'Sample Builders Association (demo)' },
 ];
 
-/** Partner lenders, displayed as text wordmarks in the demo. */
-export const banks = ['HDFC Bank', 'State Bank of India', 'ICICI Bank', 'Axis Bank', 'Kotak Mahindra Bank', 'LIC Housing Finance', 'Bank of Baroda', 'PNB Housing'];
-
 export const faqs = [
   { q: 'Are all your projects RERA-registered?', a: 'Yes. Every ongoing project is registered with MahaRERA; the registration number appears on each project page. (Numbers on this demo site are samples.)' },
   { q: 'Can I visit a sample flat?', a: 'Yes — book a site visit on WhatsApp or by phone and we will arrange a guided walkthrough, including weekends.' },
-  { q: 'Do you help with home loans?', a: 'Our loan desk works with leading banks and housing finance companies at no extra cost to you.' },
+  { q: 'Do you offer payment plans?', a: 'Yes — construction-linked payment schedules paid directly to us in stages, with no interest charged on any instalment.' },
   { q: 'What is included in the price?', a: 'Our cost sheets list the base price, parking, development charges and taxes separately so you see the full amount before booking.' },
   { q: 'Can NRIs buy without travelling to India?', a: 'Yes. We offer video-call tours, and documents can be executed through a registered power of attorney.' },
 ];

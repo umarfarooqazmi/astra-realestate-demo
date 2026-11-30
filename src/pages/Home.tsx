@@ -3,7 +3,6 @@ import { site } from '../config/site.config';
 import { projects } from '../data/projects';
 import { amenities } from '../data/amenities';
 import { testimonials } from '../data/testimonials';
-import { banks } from '../data/company';
 import HeroScroll from '../components/HeroScroll';
 import ProjectCard from '../components/ProjectCard';
 import SectionHeading from '../components/SectionHeading';
@@ -148,22 +147,6 @@ export default function Home() {
         </section>
       )}
 
-      {/* Partner banks */}
-      {site.features.showPartnerBanks && (
-        <section className="border-y border-line py-14">
-          <div className="container-site flex flex-col gap-8 md:flex-row md:items-center">
-            <div className="shrink-0">
-              <p className="eyebrow">{h.banks.eyebrow}</p>
-              <p className="mt-2 font-display text-2xl">{h.banks.title}</p>
-            </div>
-            <ul className="grid flex-1 grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4">
-              {banks.map((b) => (
-                <li key={b} className="font-display text-[1.05rem] italic text-ink/55">{b}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
 
       <CTASection eyebrow={h.office.eyebrow} title={h.office.title} body={h.office.body} image={h.office.image} imageAlt={h.office.imageAlt} />
     </>

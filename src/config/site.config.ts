@@ -51,10 +51,8 @@ export const site = {
   features: {
     enable3D: true, // false = full 2D parallax fallback everywhere
     showPrices: true,
-    showEMICalculator: true,
     showNRISection: true,
     showCompletedProjects: true,
-    showPartnerBanks: true,
     showTestimonials: true,
   },
 
@@ -92,7 +90,6 @@ export const site = {
     siteVisit: 'Hello, I would like to book a site visit for {project} ({location}). Preferred configuration: {bhk}.',
     brochure: 'Hello, please share the brochure for {project} at {location}. Name: {name}.',
     price: 'Hello, please share the latest price and availability for {bhk} at {project}, {location}.',
-    homeLoan: 'Hello, I would like assistance with a home loan for a property with Astra Estates.',
     nri: 'Hello, I am an NRI interested in investing with Astra Estates. Please arrange a video-call site tour.',
     enquiry:
       'Hello Astra Estates,\nName: {name}\nProject: {project}\nConfiguration: {bhk}\nBudget: {budget}\nPreferred visit date: {date}',
@@ -108,7 +105,6 @@ export const site = {
     ],
     more: [
       { label: 'Amenities & Lifestyle', to: '/amenities' },
-      { label: 'Home Loans & EMI', to: '/home-loans', feature: 'showEMICalculator' },
       { label: 'NRI Corner', to: '/nri', feature: 'showNRISection' },
       { label: 'Testimonials', to: '/testimonials', feature: 'showTestimonials' },
     ],
@@ -235,7 +231,6 @@ export const site = {
       ],
     },
     testimonials: { eyebrow: 'Homeowners', title: 'In their words.' },
-    banks: { eyebrow: 'Home loans', title: 'Approved by leading lenders.' },
     office: {
       eyebrow: 'Visit us',
       title: 'Talk to us over chai at our Vashi office.',
@@ -287,7 +282,6 @@ export const site = {
       floorPlans: 'Floor plans',
       location: 'Location & connectivity',
       specs: 'Specifications',
-      emi: 'Estimate your EMI',
       similar: 'Similar projects',
     },
     modelHint: 'Scroll to orbit the site. Tap a label to jump to details.',
@@ -310,7 +304,7 @@ export const site = {
     eyebrow: 'About',
     title: 'A Navi Mumbai developer, quietly at work since 1998.',
     story: [
-      'Astra began with a single six-storey building in Vashi, financed by two engineers and a handful of families who trusted them. Every flat was handed over three months early.',
+      'Astra began with a single six-storey building in Vashi, started by two engineers and a handful of families who trusted them. Every flat was handed over three months early.',
       'Twenty-seven years later we have delivered 38 projects across Mumbai, Navi Mumbai and Thane, but we still work the same way: fewer projects, built properly, sold with complete transparency.',
       'We design for the monsoon and for the long Mumbai summer — deep balconies, cross-ventilation, honest materials. We would rather spend on the structure you cannot see than on a lobby chandelier.',
     ],
@@ -336,36 +330,6 @@ export const site = {
     intro: 'Amenities vary by project — check each project page for its full list. Images are representative.',
   },
 
-  homeLoans: {
-    eyebrow: 'Home Loans & EMI',
-    title: 'Financing, made straightforward.',
-    intro: 'Our projects are pre-approved with leading banks and housing finance companies. Our loan desk helps with eligibility, documentation and disbursement at no cost.',
-    banksTitle: 'Partner lenders',
-    banksNote: 'Lender names shown as text for the demo. Approval status varies by project.',
-    stepsTitle: 'How it works',
-    steps: [
-      { title: 'Check eligibility', body: 'Share income details; we compare offers across partner lenders.' },
-      { title: 'Choose your home', body: 'Pick a unit — the project is already approved, so no fresh legal checks.' },
-      { title: 'Submit documents', body: 'KYC, income proof and the allotment letter. We collect and verify.' },
-      { title: 'Sanction & disbursal', body: 'Disbursement is linked to construction stages for under-construction homes.' },
-    ],
-    calculatorTitle: 'EMI calculator',
-    disclaimer:
-      'Figures are indicative only, calculated on a reducing-balance basis. Actual EMI depends on the lender’s rate, processing fees and your eligibility.',
-    cta: 'Talk to our loan desk',
-  },
-
-  emi: {
-    loanAmount: 'Loan amount',
-    rate: 'Interest rate (% p.a.)',
-    tenure: 'Tenure (years)',
-    monthly: 'Monthly EMI',
-    interest: 'Total interest',
-    total: 'Total payable',
-    principal: 'Principal',
-    defaults: { amount: 8000000, rate: 8.6, tenure: 20 },
-    limits: { amount: [500000, 100000000], rate: [6, 14], tenure: [1, 30] },
-  },
 
   nri: {
     eyebrow: 'NRI Corner',
@@ -382,17 +346,16 @@ export const site = {
       { title: 'Video-call site tour', body: 'Walk the site, sample flat and neighbourhood live with our team.' },
       { title: 'Shortlist & reserve', body: 'Choose a unit; pay the booking amount from your NRE/NRO account.' },
       { title: 'Power of attorney', body: 'Register a PoA at the Indian consulate or execute documents on your visit.' },
-      { title: 'Registration & loan', body: 'We coordinate stamp duty, registration and NRI home loan disbursement.' },
+      { title: 'Registration & handover', body: 'We coordinate stamp duty, registration and a staged payment schedule — no interest charged.' },
     ],
     docsTitle: 'Documentation checklist',
     docs: [
       'Passport and visa / OCI card',
       'PAN card',
       'Overseas address proof',
-      'NRE / NRO bank account details',
+      'NRE / NRO account details (for payments)',
       'Passport-size photographs',
       'Power of attorney (if registering remotely)',
-      'Employment contract / salary slips (for home loans)',
     ],
     cta: 'Book a video-call tour',
     note: 'Information is general guidance, not legal or tax advice. Rules under FEMA may change.',

@@ -36,17 +36,6 @@ export function formatShort(n: number) {
 export const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
-// ── EMI ───────────────────────────────────────────────────────────────────────
-/** Reducing-balance EMI: P·r·(1+r)^n / ((1+r)^n − 1), r = monthly rate */
-export function calcEmi(principal: number, annualRatePct: number, years: number) {
-  const n = Math.round(years * 12);
-  const r = annualRatePct / 12 / 100;
-  if (principal <= 0 || n <= 0) return { emi: 0, total: 0, interest: 0 };
-  const emi = r === 0 ? principal / n : (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-  const total = emi * n;
-  return { emi, total, interest: total - principal };
-}
-
 // ── Images ────────────────────────────────────────────────────────────────────
 export const img = (base: string, size: 'lg' | 'sm' = 'lg') => (/\.(svg|png|jpe?g|webp)$/.test(base) ? base : `${base}${size === 'sm' ? '-sm' : ''}.webp`);
 
