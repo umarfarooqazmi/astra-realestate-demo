@@ -47,7 +47,8 @@ export default function ProjectScene({
 }) {
   const mobile = isMobile();
   const floors = project.procedural.style === 'tower' ? project.procedural.floors : 10;
-  const dist = Math.max(36, floors * 0.95) * (mobile ? 1.35 : 1);
+  const base = project.procedural.style === 'villa' ? 24 : Math.max(36, floors * 0.95);
+  const dist = base * (mobile ? 1.35 : 1);
   return (
     <Scene3D
       className="absolute inset-0"

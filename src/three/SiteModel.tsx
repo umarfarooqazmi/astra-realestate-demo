@@ -172,20 +172,110 @@ function Gate({ mats }: { mats: Mats }) {
   );
 }
 
+/**
+ * Courtyard villas. Each plot (≈3.7 × 3.4 units, facing +z) has: a two-storey house with stone feature wall,
+ * cantilevered balcony with glass rail, front door + porch canopy, side windows, rooftop solar panels and
+ * water tank, a plunge pool with timber deck, pergola and loungers, a driveway with a parked car, garden lawn,
+ * low boundary walls, hedges, garden lamps and small trees. Repeated parts are instanced per material.
+ */
+type Box = [number, number, number, number, number, number];
+const VILLA_SPOTS: [number, number, boolean][] = [-6, -2, 2, 6].flatMap((x, i) => [
+  [x, -4.5, i % 2 === 0] as [number, number, boolean],
+  [x, -0.6, i % 2 === 1] as [number, number, boolean],
+]);
+
+function villaParts(ox: number, oz: number, mirror: boolean) {
+  const m = mirror ? -1 : 1;
+  const at = ([x, y, z, sx, sy, sz]: Box): Box => [ox + x * m, y, oz + z, sx, sy, sz];
+  const parts = {
+    slab: [
+      [0, 0.5, -0.2, 2.6, 1, 2.0], // ground floor
+      [0.3, 1.35, -0.4, 2.0, 0.7, 1.6], // upper floor
+      [0.3, 1.02, 0.6, 2.0, 0.06, 0.5], // cantilevered balcony
+      [0.95, 0.98, 1.05, 0.7, 0.05, 0.5], // porch canopy
+      [-0.45, 0.07, 1.6, 0.16, 0.06, 0.42], // loungers
+      [-0.22, 0.07, 1.6, 0.16, 0.06, 0.42],
+    ] as Box[],
+    stone: [
+      [-1.15, 0.78, -0.2, 0.3, 1.56, 2.1], // feature wall
+      [0, 0.15, -1.7, 3.7, 0.3, 0.08], // boundary walls
+      [-1.85, 0.15, 0, 0.08, 0.3, 3.4],
+      [1.85, 0.15, 0, 0.08, 0.3, 3.4],
+      [-0.75, 0.15, 1.7, 2.2, 0.3, 0.08],
+    ] as Box[],
+    glass: [
+      [-0.1, 0.45, 0.81, 1.6, 0.75, 0.02], // living room glazing
+      [0.3, 1.35, 0.41, 1.4, 0.45, 0.02], // bedroom glazing
+      [1.31, 0.5, -0.4, 0.02, 0.5, 0.8], // side window
+      [1.31, 1.35, -0.6, 0.02, 0.35, 0.6],
+      [1.2, 0.26, 1.3, 0.38, 0.12, 0.42], // car cabin
+    ] as Box[],
+    rail: [[0.3, 1.18, 0.84, 2.0, 0.26, 0.02]] as Box[],
+    teal: [
+      [0.3, 1.73, -0.4, 2.1, 0.06, 1.7], // roof cap
+      [0.95, 0.42, 0.81, 0.36, 0.8, 0.03], // front door
+    ] as Box[],
+    wood: [
+      [-0.9, 0.02, 1.3, 1.5, 0.03, 0.9], // pool deck
+      [-1.4, 0.45, 1.68, 0.05, 0.9, 0.05], // pergola posts
+      [-0.45, 0.45, 1.68, 0.05, 0.9, 0.05],
+      ...Array.from({ length: 6 }, (_, i) => [-1.4 + i * 0.19, 0.92, 1.35, 0.05, 0.05, 0.75] as Box), // pergola slats
+    ] as Box[],
+    water: [[-1.0, 0.045, 1.15, 0.85, 0.03, 0.45]] as Box[],
+    lawn: [[0, 0.006, 0, 3.7, 0.01, 3.4]] as Box[],
+    road: [[1.2, 0.015, 1.35, 0.8, 0.02, 0.9]] as Box[],
+    car: [[1.2, 0.13, 1.35, 0.46, 0.16, 0.82]] as Box[],
+    solar: [
+      [0.0, 1.8, -0.7, 0.75, 0.03, 0.55],
+      [0.8, 1.8, -0.7, 0.75, 0.03, 0.55],
+    ] as Box[],
+    concrete: [[0.95, 1.88, -0.05, 0.3, 0.22, 0.3]] as Box[], // water tank
+    brass: [
+      [-1.75, 0.18, 1.55, 0.04, 0.36, 0.04], // garden lamps
+      [1.7, 0.18, 0.9, 0.04, 0.36, 0.04],
+      [-1.7, 0.18, -1.55, 0.04, 0.36, 0.04],
+    ] as Box[],
+    hedge: Array.from({ length: 7 }, (_, i) => [-1.7 + i * 0.3, 0.16, 1.55, 0.26, 0.26, 0.2] as Box),
+  };
+  const out = {} as Record<keyof typeof parts, Box[]>;
+  (Object.keys(parts) as (keyof typeof parts)[]).forEach((k) => (out[k] = parts[k].map(at)));
+  const trees: [number, number, number][] = [
+    [ox + 1.5 * m, oz - 1.35, 0.5],
+    [ox - 1.5 * m, oz - 1.3, 0.42],
+    [ox + 1.6 * m, oz + 0.3, 0.38],
+  ];
+  return { parts: out, trees };
+}
+
 function Villas({ mats }: { mats: Mats }) {
-  const spots = [-6, -2, 2, 6].flatMap((x) => [[x, -4.5], [x, -0.6]] as [number, number][]);
+  const extra = useMemo(
+    () => ({
+      rail: new THREE.MeshStandardMaterial({ color: '#D6E2DE', transparent: true, opacity: 0.35, roughness: 0.05 }),
+      solar: new THREE.MeshStandardMaterial({ color: '#27323A', roughness: 0.3, metalness: 0.6 }),
+      car: new THREE.MeshStandardMaterial({ color: '#8E9A97', roughness: 0.35, metalness: 0.5 }),
+    }),
+    [],
+  );
+  const { parts, trees } = useMemo(() => {
+    const all = VILLA_SPOTS.map(([x, z, mirror]) => villaParts(x, z, mirror));
+    const merged = {} as Record<string, Box[]>;
+    all.forEach(({ parts }) => Object.entries(parts).forEach(([k, v]) => (merged[k] = [...(merged[k] ?? []), ...v])));
+    return { parts: merged, trees: all.flatMap((a) => a.trees) };
+  }, []);
+  const mat: Record<string, THREE.Material> = {
+    slab: mats.slab, stone: mats.stone, glass: mats.glass, rail: extra.rail, teal: mats.teal, wood: mats.wood,
+    water: mats.water, lawn: mats.lawn, road: mats.road, car: extra.car, solar: extra.solar, concrete: mats.concrete,
+    brass: mats.brass, hedge: mats.foliage,
+  };
+  const noShadow = new Set(['lawn', 'road', 'water', 'rail', 'glass', 'solar', 'brass']);
   return (
     <group>
-      {spots.map(([x, z], i) => (
-        <group key={i} position={[x, 0, z]}>
-          <mesh position={[0, 0.5, 0]} material={mats.slab} castShadow receiveShadow><boxGeometry args={[2.6, 1, 2.2]} /></mesh>
-          <mesh position={[0.35, 1.35, -0.2]} material={mats.slab} castShadow><boxGeometry args={[1.9, 0.7, 1.8]} /></mesh>
-          <mesh position={[-0.3, 0.5, 1.11]} material={mats.glass}><boxGeometry args={[1.4, 0.7, 0.02]} /></mesh>
-          <mesh position={[0.35, 1.35, 0.71]} material={mats.glass}><boxGeometry args={[1.2, 0.45, 0.02]} /></mesh>
-          <mesh position={[0.35, 1.74, -0.2]} material={mats.teal}><boxGeometry args={[2.1, 0.08, 2]} /></mesh>
-          <mesh position={[1.0, 0.04, 1.6]} material={mats.water}><boxGeometry args={[0.9, 0.04, 0.6]} /></mesh>
-        </group>
+      {/* internal road between the two rows of villas */}
+      <mesh position={[0, 0.012, -2.55]} material={mats.road} receiveShadow><boxGeometry args={[18, 0.02, 0.5]} /></mesh>
+      {Object.entries(parts).map(([k, items]) => (
+        <Boxes key={k} items={items} material={mat[k]} castShadow={!noShadow.has(k)} />
       ))}
+      <Trees points={trees} mats={mats} />
     </group>
   );
 }
