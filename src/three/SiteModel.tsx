@@ -167,7 +167,7 @@ function Gate({ mats }: { mats: Mats }) {
       <mesh position={[1.6, 0.6, 0]} material={mats.stone} castShadow><boxGeometry args={[0.5, 1.2, 0.5]} /></mesh>
       <mesh position={[0, 1.25, 0]} material={mats.teal} castShadow><boxGeometry args={[3.8, 0.14, 0.7]} /></mesh>
       <mesh position={[0, 1.33, 0.36]} material={mats.brass}><boxGeometry args={[1.6, 0.04, 0.02]} /></mesh>
-      <mesh position={[0, 0.01, 2]} material={mats.road} receiveShadow><boxGeometry args={[2.8, 0.02, 4]} /></mesh>
+      <mesh position={[0, 0.02, 2]} material={mats.road} receiveShadow><boxGeometry args={[2.8, 0.02, 4]} /></mesh>
     </group>
   );
 }
@@ -216,14 +216,14 @@ function villaParts(ox: number, oz: number, mirror: boolean) {
       [0.95, 0.42, 0.81, 0.36, 0.8, 0.03], // front door
     ] as Box[],
     wood: [
-      [-0.9, 0.02, 1.3, 1.5, 0.03, 0.9], // pool deck
+      [-0.9, 0.035, 1.3, 1.5, 0.03, 0.9], // pool deck
       [-1.4, 0.45, 1.68, 0.05, 0.9, 0.05], // pergola posts
       [-0.45, 0.45, 1.68, 0.05, 0.9, 0.05],
       ...Array.from({ length: 6 }, (_, i) => [-1.4 + i * 0.19, 0.92, 1.35, 0.05, 0.05, 0.75] as Box), // pergola slats
     ] as Box[],
-    water: [[-1.0, 0.045, 1.15, 0.85, 0.03, 0.45]] as Box[],
-    lawn: [[0, 0.006, 0, 3.7, 0.01, 3.4]] as Box[],
-    road: [[1.2, 0.015, 1.35, 0.8, 0.02, 0.9]] as Box[],
+    water: [[-1.0, 0.06, 1.15, 0.85, 0.03, 0.45]] as Box[],
+    lawn: [[0, 0.018, 0, 3.7, 0.012, 3.4]] as Box[], // sits 1cm above the site lawn to avoid z-fighting
+    road: [[1.2, 0.03, 1.35, 0.8, 0.02, 0.9]] as Box[],
     car: [[1.2, 0.13, 1.35, 0.46, 0.16, 0.82]] as Box[],
     solar: [
       [0.0, 1.8, -0.7, 0.75, 0.03, 0.55],
@@ -271,7 +271,7 @@ function Villas({ mats }: { mats: Mats }) {
   return (
     <group>
       {/* internal road between the two rows of villas */}
-      <mesh position={[0, 0.012, -2.55]} material={mats.road} receiveShadow><boxGeometry args={[18, 0.02, 0.5]} /></mesh>
+      <mesh position={[0, 0.03, -2.55]} material={mats.road} receiveShadow><boxGeometry args={[18, 0.02, 0.5]} /></mesh>
       {Object.entries(parts).map(([k, items]) => (
         <Boxes key={k} items={items} material={mat[k]} castShadow={!noShadow.has(k)} />
       ))}
@@ -422,8 +422,6 @@ export function InteriorSet() {
       <Boxes items={skyline.map(([x, , z, w, h, d]) => [x, h / 2 - 24, z, w, h, d])} material={mats.stone} castShadow={false} />
       {/* ceiling cove */}
       <mesh position={[0, 2.95, 4.2]} material={mats.brass}><boxGeometry args={[8, 0.04, 0.1]} /></mesh>
-      <pointLight position={[0, 2.6, 0.5]} intensity={6} distance={9} color="#F3D3A1" />
-      <pointLight position={[2.8, 2.2, -2.6]} intensity={3} distance={5} color="#F6D9A8" />
     </group>
   );
 }

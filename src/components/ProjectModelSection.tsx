@@ -5,6 +5,7 @@ import { canUse3D, cx, img } from '../lib/utils';
 import { ScrollTrigger, scrollToTarget } from '../lib/smooth';
 import Loader3D from '../three/Loader3D';
 import Icon from './Icon';
+import type { SceneProgress } from '../three/Scene3D';
 
 const ProjectScene = lazy(() => import('../three/ProjectScene'));
 
@@ -15,7 +16,7 @@ const ProjectScene = lazy(() => import('../three/ProjectScene'));
  */
 export default function ProjectModelSection({ project }: { project: Project }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const progress = useRef(0);
+  const progress = useRef<SceneProgress>({ current: 0 }).current;
   const [use3D] = useState(canUse3D);
   const [mount, setMount] = useState(false);
   const [ready, setReady] = useState(false);
@@ -27,7 +28,11 @@ export default function ProjectModelSection({ project }: { project: Project }) {
     if (!use3D || !wrap.current) return;
     const io = new IntersectionObserver(([e]) => e.isIntersecting && setMount(true), { rootMargin: '600px' });
     io.observe(wrap.current);
-    const st = ScrollTrigger.create({ trigger: wrap.current, start: 'top top', end: 'bottom bottom', onUpdate: (s) => (progress.current = s.progress) });
+    const st = ScrollTrigger.create({ trigger: wrap.current, start: 'top top', end: 'bottom bottom', onUpdate: (s) => {
+        progress.current = s.progress;
+        progress.invalidate?.();
+      },
+    });
     return () => {
       io.disconnect();
       st.kill();
@@ -59,7 +64,7 @@ export default function ProjectModelSection({ project }: { project: Project }) {
   }
 
   return (
-    <div ref={wrap} className="relative h-[240vh]">
+    <div ref={wrap} className="h-model relative">
       <div className="sticky top-0 h-[100svh] overflow-hidden bg-stone">
         {!ready && <img src={img(project.cover, 'sm')} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-30 blur-sm" />}
         {mount && (

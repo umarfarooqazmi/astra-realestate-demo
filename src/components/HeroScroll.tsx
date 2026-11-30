@@ -6,6 +6,7 @@ import { ScrollTrigger, scrollToTarget } from '../lib/smooth';
 import { SiteVisitButton } from './CTAButtons';
 import Icon from './Icon';
 import Loader3D from '../three/Loader3D';
+import type { SceneProgress } from '../three/Scene3D';
 
 const HeroScene = lazy(() => import('../three/HeroScene'));
 
@@ -30,7 +31,7 @@ const CUT = 0.73;
  */
 export default function HeroScroll() {
   const section = useRef<HTMLElement>(null);
-  const progress = useRef(0);
+  const progress = useRef<SceneProgress>({ current: 0 }).current;
   const panels = useRef<(HTMLDivElement | null)[]>([]);
   const frames = useRef<(HTMLDivElement | null)[]>([]);
   const fade = useRef<HTMLDivElement>(null);
@@ -51,6 +52,7 @@ export default function HeroScroll() {
 
   const apply = useCallback((p: number) => {
     progress.current = p;
+    progress.invalidate?.();
     RANGES.forEach(([a, b], i) => {
       const el = panels.current[i];
       if (!el) return;
@@ -112,7 +114,7 @@ export default function HeroScroll() {
   }
 
   return (
-    <section ref={section} aria-label={stages[0].title} className="relative h-[340vh] md:h-[420vh]">
+    <section ref={section} aria-label={stages[0].title} className="h-hero relative">
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* 3D canvas fades in when ready (branded loader meanwhile), or the 2D sequence if 3D is off */}
         {use3D ? (

@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from './utils';
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones: don't recalculate (and jump) when the address bar shows/hides while scrolling
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 let lenis: Lenis | null = null;
 

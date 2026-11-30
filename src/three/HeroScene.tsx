@@ -1,5 +1,6 @@
-import type { MutableRefObject } from 'react';
-import Scene3D from './Scene3D';
+import { useRef } from 'react';
+import type * as THREE from 'three';
+import Scene3D, { type SceneProgress } from './Scene3D';
 import ScrollCameraRig, { type CameraKey } from './ScrollCameraRig';
 import { INTERIOR_ORIGIN, InteriorSet, ProceduralSite } from './SiteModel';
 import { isMobile } from '../lib/utils';
@@ -24,13 +25,30 @@ const mobileKeys: CameraKey[] = desktopKeys.map((k, i) => (i < 4 ? { ...k, look:
 mobileKeys[5] = { at: 0.745, pos: off(4.4, 2.7, 4.9), look: off(0.4, -0.6, -1.6) };
 mobileKeys[6] = { at: 1, pos: off(-0.4, 2.3, 2.4), look: off(1.8, -0.4, -3.6) };
 
-export default function HeroScene({ progress, onReady, label }: { progress: MutableRefObject<number>; onReady: () => void; label: string }) {
+/**
+ * Only one of the two sets is drawn at a time: the exterior site until the camera cuts inside,
+ * then the furnished interior. Halves draw calls on phones.
+ */
+export default function HeroScene({ progress, onReady, label }: { progress: SceneProgress; onReady: () => void; label: string }) {
   const mobile = isMobile();
+  const exterior = useRef<THREE.Group>(null);
+  const interior = useRef<THREE.Group>(null);
+  const onCut = (inside: boolean) => {
+    if (exterior.current) exterior.current.visible = !inside;
+    if (interior.current) interior.current.visible = inside;
+  };
   return (
-    <Scene3D className="absolute inset-0" onReady={onReady} label={label} camera={{ position: [24, 30, 34], fov: mobile ? 42 : 32 }}>
-      <ProceduralSite model={{ towers: 2, floors: 28, style: 'tower', clubhouse: true, pool: true }} lite={mobile} />
-      <InteriorSet />
-      <ScrollCameraRig progress={progress} keys={mobile ? mobileKeys : desktopKeys} />
+    <Scene3D className="absolute inset-0" onReady={onReady} progress={progress} label={label} camera={{ position: [24, 30, 34], fov: mobile ? 42 : 32 }}>
+      <group ref={exterior}>
+        <ProceduralSite model={{ towers: 2, floors: 28, style: 'tower', clubhouse: true, pool: true }} lite={mobile} />
+      </group>
+      <group ref={interior}>
+        <InteriorSet />
+      </group>
+      {/* Interior lights live outside the toggled group so the light count never changes (no shader recompiles at the cut) */}
+      <pointLight position={off(0, 2.6, 0.5)} intensity={6} distance={9} color="#F3D3A1" />
+      <pointLight position={off(2.8, 2.2, -2.6)} intensity={3} distance={5} color="#F6D9A8" />
+      <ScrollCameraRig progress={progress} keys={mobile ? mobileKeys : desktopKeys} onCut={onCut} />
     </Scene3D>
   );
 }

@@ -63,6 +63,10 @@
 }
 
 @layer utilities {
+  /* Tall scroll sections: small-viewport units so the phone address bar never changes their height mid-scroll */
+  .h-hero { height: 340vh; height: 340svh; }
+  .h-model { height: 240vh; height: 240svh; }
+  @media (min-width: 768px) { .h-hero { height: 420vh; height: 420svh; } }
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { scrollbar-width: none; }
