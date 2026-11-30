@@ -114,17 +114,9 @@ export default function HeroScroll() {
   return (
     <section ref={section} aria-label={stages[0].title} className="relative h-[340vh] md:h-[420vh]">
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
-        {/* Static image first (instant paint), replaced by the 3D canvas when ready, or the 2D sequence if 3D is off */}
+        {/* 3D canvas fades in when ready (branded loader meanwhile), or the 2D sequence if 3D is off */}
         {use3D ? (
           <>
-            <img
-              src={img(site.home.heroImage)}
-              alt=""
-              aria-hidden
-              // @ts-expect-error valid HTML attribute (React 18 needs lowercase)
-              fetchpriority="high"
-              className={cx('absolute inset-0 h-full w-full object-cover transition-opacity duration-1000', ready ? 'opacity-0' : 'opacity-100')}
-            />
             {load3D && (
               <div className={cx('absolute inset-0 transition-opacity duration-1000', ready ? 'opacity-100' : 'opacity-0')}>
                 <Suspense fallback={null}>
