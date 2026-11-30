@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 650" width="820" height="650" role="img" aria-label="Villa — Ground Floor floor plan">
+<rect width="820" height="650" fill="#EDE8E0"/>
+<text x="60" y="44" font-family="Georgia, serif" font-size="24" fill="#1C2321">Villa — Ground Floor</text>
+<text x="60" y="66" font-family="Arial, sans-serif" font-size="11" letter-spacing="2" fill="#1F3A36">CARPET ≈ 1,320 SQ FT + COURTYARD</text>
+<g transform="translate(750 52)"><circle r="18" fill="none" stroke="#1C2321" stroke-width="1"/><path d="M0 -14 L6 8 L0 3 L-6 8 Z" fill="#1F3A36"/><text y="-22" text-anchor="middle" font-family="Arial" font-size="10" fill="#1C2321">N</text></g>
+<rect x="60" y="90" width="280" height="220" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="200" y="197" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Living</text>
+<text x="200" y="214" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">16'0 × 21'0</text>
+<rect x="340" y="90" width="180" height="220" fill="#DCE3D2" stroke="#1C2321" stroke-width="3"/>
+<text x="430" y="197" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Courtyard</text>
+<text x="430" y="214" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">open to sky</text>
+<rect x="520" y="90" width="240" height="160" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="640" y="167" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Guest Bedroom</text>
+<text x="640" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">13'0 × 15'0</text>
+<rect x="520" y="250" width="120" height="60" fill="#E3E8E4" stroke="#1C2321" stroke-width="3"/>
+<text x="580" y="277" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Bath</text>
+
+<rect x="640" y="250" width="120" height="60" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="700" y="277" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Study</text>
+
+<rect x="60" y="310" width="220" height="140" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="170" y="377" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Dining</text>
+<text x="170" y="394" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">13'0 × 13'0</text>
+<rect x="280" y="310" width="200" height="140" fill="#E3E8E4" stroke="#1C2321" stroke-width="3"/>
+<text x="380" y="377" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Kitchen</text>
+<text x="380" y="394" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">12'0 × 13'0</text>
+<rect x="480" y="310" width="280" height="140" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="620" y="377" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Stair & Lift</text>
+
+<rect x="60" y="450" width="460" height="140" fill="#EAE0D0" stroke="#1C2321" stroke-width="3"/>
+<text x="290" y="517" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Garden Deck & Plunge Pool</text>
+<text x="290" y="534" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">optional</text>
+<rect x="520" y="450" width="240" height="140" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="640" y="517" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Car Porch</text>
+<text x="640" y="534" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">2 cars</text>
+
+<g transform="translate(100 310) rotate(-90)"><line x1="0" y1="0" x2="30" y2="0" stroke="#F6F3EE" stroke-width="5"/><path d="M0 0 L0 -30 A 30 30 0 0 1 30 0" fill="none" stroke="#B08D57" stroke-width="1.2"/></g>
+<g transform="translate(540 250) rotate(-90)"><line x1="0" y1="0" x2="30" y2="0" stroke="#F6F3EE" stroke-width="5"/><path d="M0 0 L0 -30 A 30 30 0 0 1 30 0" fill="none" stroke="#B08D57" stroke-width="1.2"/></g>
+<g transform="translate(320 450) rotate(0)"><line x1="0" y1="0" x2="30" y2="0" stroke="#F6F3EE" stroke-width="5"/><path d="M0 0 L0 -30 A 30 30 0 0 1 30 0" fill="none" stroke="#B08D57" stroke-width="1.2"/></g>
+<rect x="100" y="87" width="200" height="6" fill="#EDE8E0" stroke="#1F3A36" stroke-width="1.2"/>
+<rect x="550" y="87" width="160" height="6" fill="#EDE8E0" stroke="#1F3A36" stroke-width="1.2"/>
+<rect x="757" y="110" width="6" height="120" fill="#EDE8E0" stroke="#1F3A36" stroke-width="1.2"/>
+<text x="60" y="628" font-family="Arial, sans-serif" font-size="10" fill="#5E6662">Indicative layout for demo purposes — not to scale. Dimensions in feet.</text>
+</svg>

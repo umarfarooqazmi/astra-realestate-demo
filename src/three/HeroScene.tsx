@@ -1,0 +1,33 @@
+import type { MutableRefObject } from 'react';
+import Scene3D from './Scene3D';
+import ScrollCameraRig, { type CameraKey } from './ScrollCameraRig';
+import { INTERIOR_ORIGIN, InteriorSet, ProceduralSite } from './SiteModel';
+import { isMobile } from '../lib/utils';
+
+const I = INTERIOR_ORIGIN;
+const off = (x: number, y: number, z: number): [number, number, number] => [I.x + x, I.y + y, I.z + z];
+
+/** Camera path: aerial → orbit facade → approach a floor → (cut) → interior dolly toward the view. */
+export const HERO_CUT = 0.73;
+const desktopKeys: CameraKey[] = [
+  { at: 0, pos: [24, 30, 34], look: [-6, 5, 3] },
+  { at: 0.24, pos: [17, 13, 21], look: [-4.5, 6.5, 0] },
+  { at: 0.46, pos: [-18, 9, 12], look: [-1, 6, -1] },
+  { at: 0.64, pos: [-6, 6.2, 4.6], look: [-3.4, 5.9, -1.5] },
+  { at: 0.72, pos: [-3.7, 5.9, 1.4], look: [-3.4, 5.8, -3] },
+  { at: 0.745, pos: off(3.7, 1.75, 4.3), look: off(-1.2, 0.6, -1.6) },
+  { at: 1, pos: off(1.4, 1.45, 0.6), look: off(-2.4, 1.0, -8) },
+];
+// Mobile: further back so the tall tower fits a portrait frame
+const mobileKeys: CameraKey[] = desktopKeys.map((k, i) => (i < 4 ? { ...k, look: i < 2 ? [0, -5, 4] : i < 4 ? [k.look[0], k.look[1] - 3, k.look[2]] : k.look, pos: [k.pos[0] * 1.35, k.pos[1] * 1.15 + 2, k.pos[2] * 1.35] } : k));
+
+export default function HeroScene({ progress, onReady, label }: { progress: MutableRefObject<number>; onReady: () => void; label: string }) {
+  const mobile = isMobile();
+  return (
+    <Scene3D className="absolute inset-0" onReady={onReady} label={label} camera={{ position: [24, 30, 34], fov: mobile ? 42 : 32 }}>
+      <ProceduralSite model={{ towers: 2, floors: 28, style: 'tower', clubhouse: true, pool: true }} lite={mobile} />
+      <InteriorSet />
+      <ScrollCameraRig progress={progress} keys={mobile ? mobileKeys : desktopKeys} />
+    </Scene3D>
+  );
+}

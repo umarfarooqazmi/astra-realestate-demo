@@ -1,0 +1,10 @@
+_raw/
+_raw2/
+node_modules
+dist
+.env*
+.DS_Store
+.vercel
+*.log
+scripts/.tmp-*
+.claude/settings.local.json

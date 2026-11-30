@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 590" width="820" height="590" role="img" aria-label="Villa — First Floor floor plan">
+<rect width="820" height="590" fill="#EDE8E0"/>
+<text x="60" y="44" font-family="Georgia, serif" font-size="24" fill="#1C2321">Villa — First Floor</text>
+<text x="60" y="66" font-family="Arial, sans-serif" font-size="11" letter-spacing="2" fill="#1F3A36">CARPET ≈ 1,180 SQ FT</text>
+<g transform="translate(750 52)"><circle r="18" fill="none" stroke="#1C2321" stroke-width="1"/><path d="M0 -14 L6 8 L0 3 L-6 8 Z" fill="#1F3A36"/><text y="-22" text-anchor="middle" font-family="Arial" font-size="10" fill="#1C2321">N</text></g>
+<rect x="60" y="90" width="260" height="200" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="190" y="187" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Master Suite</text>
+<text x="190" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">16'0 × 19'0</text>
+<rect x="320" y="90" width="180" height="200" fill="#DCE3D2" stroke="#1C2321" stroke-width="3"/>
+<text x="410" y="187" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Courtyard void</text>
+
+<rect x="500" y="90" width="260" height="180" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="630" y="177" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Bedroom 3</text>
+<text x="630" y="194" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">13'0 × 16'0</text>
+<rect x="60" y="290" width="140" height="100" fill="#E3E8E4" stroke="#1C2321" stroke-width="3"/>
+<text x="130" y="337" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Bath</text>
+
+<rect x="200" y="290" width="120" height="100" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="260" y="337" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Dress</text>
+
+<rect x="320" y="290" width="180" height="120" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="410" y="347" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Family Lounge</text>
+<text x="410" y="364" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">12'0 × 11'0</text>
+<rect x="500" y="270" width="260" height="140" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="630" y="337" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Bedroom 4</text>
+<text x="630" y="354" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5E6662" letter-spacing=".5">13'0 × 13'0</text>
+<rect x="60" y="390" width="260" height="140" fill="#EAE0D0" stroke="#1C2321" stroke-width="3"/>
+<text x="190" y="457" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Terrace</text>
+
+<rect x="320" y="410" width="180" height="120" fill="#F6F3EE" stroke="#1C2321" stroke-width="3"/>
+<text x="410" y="467" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Stair & Lift</text>
+
+<rect x="500" y="410" width="260" height="120" fill="#E3E8E4" stroke="#1C2321" stroke-width="3"/>
+<text x="630" y="467" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1C2321">Bath ×2</text>
+
+
+<g transform="translate(100 290) rotate(-90)"><line x1="0" y1="0" x2="30" y2="0" stroke="#F6F3EE" stroke-width="5"/><path d="M0 0 L0 -30 A 30 30 0 0 1 30 0" fill="none" stroke="#B08D57" stroke-width="1.2"/></g>
+<g transform="translate(520 270) rotate(-90)"><line x1="0" y1="0" x2="30" y2="0" stroke="#F6F3EE" stroke-width="5"/><path d="M0 0 L0 -30 A 30 30 0 0 1 30 0" fill="none" stroke="#B08D57" stroke-width="1.2"/></g>
+<rect x="100" y="87" width="180" height="6" fill="#EDE8E0" stroke="#1F3A36" stroke-width="1.2"/>
+<rect x="540" y="87" width="180" height="6" fill="#EDE8E0" stroke="#1F3A36" stroke-width="1.2"/>
+<rect x="757" y="290" width="6" height="100" fill="#EDE8E0" stroke="#1F3A36" stroke-width="1.2"/>
+<text x="60" y="568" font-family="Arial, sans-serif" font-size="10" fill="#5E6662">Indicative layout for demo purposes — not to scale. Dimensions in feet.</text>
+</svg>
