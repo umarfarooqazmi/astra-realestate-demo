@@ -15,11 +15,14 @@ const desktopKeys: CameraKey[] = [
   { at: 0.46, pos: [-18, 9, 12], look: [-1, 6, -1] },
   { at: 0.64, pos: [-6, 6.2, 4.6], look: [-3.4, 5.9, -1.5] },
   { at: 0.72, pos: [-3.7, 5.9, 1.4], look: [-3.4, 5.8, -3] },
-  { at: 0.745, pos: off(3.7, 1.75, 4.3), look: off(-1.2, 0.6, -1.6) },
-  { at: 1, pos: off(1.4, 1.45, 0.6), look: off(-2.4, 1.0, -8) },
+  { at: 0.745, pos: off(4.3, 2.35, 4.6), look: off(-0.6, 0.5, -1.8) },
+  { at: 1, pos: off(-0.8, 1.8, 1.4), look: off(1.6, 0.8, -5.5) },
 ];
 // Mobile: further back so the tall tower fits a portrait frame
 const mobileKeys: CameraKey[] = desktopKeys.map((k, i) => (i < 4 ? { ...k, look: i < 2 ? [0, -5, 4] : i < 4 ? [k.look[0], k.look[1] - 3, k.look[2]] : k.look, pos: [k.pos[0] * 1.35, k.pos[1] * 1.15 + 2, k.pos[2] * 1.35] } : k));
+// Portrait phones: tilt the interior shots down so the furniture sits in the upper half, above the text
+mobileKeys[5] = { at: 0.745, pos: off(4.4, 2.7, 4.9), look: off(0.4, -0.6, -1.6) };
+mobileKeys[6] = { at: 1, pos: off(-0.4, 2.3, 2.4), look: off(1.8, -0.4, -3.6) };
 
 export default function HeroScene({ progress, onReady, label }: { progress: MutableRefObject<number>; onReady: () => void; label: string }) {
   const mobile = isMobile();

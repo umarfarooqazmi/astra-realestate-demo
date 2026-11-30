@@ -391,7 +391,7 @@ export function GLBModel({ url }: { url: string }) {
   return <primitive object={cloned} />;
 }
 
-/** Hero interior set — a calm, empty living room (no figures, no art), placed away from the site. */
+/** Hero interior set — a furnished living room (no figures, no art), placed away from the site. */
 export const INTERIOR_ORIGIN = new THREE.Vector3(80, 0, 0);
 export function InteriorSet() {
   const mats = useMaterials();
@@ -416,28 +416,153 @@ export function InteriorSet() {
       <mesh position={[0, -0.05, -6.4]} material={mats.slab} receiveShadow><boxGeometry args={[10, 0.1, 2.8]} /></mesh>
       <mesh position={[0, 0.55, -7.75]}><boxGeometry args={[10, 1.1, 0.04]} /><meshStandardMaterial color="#D6E2DE" transparent opacity={0.28} roughness={0.05} /></mesh>
       <mesh position={[0, 1.1, -7.75]} material={mats.brass}><boxGeometry args={[10, 0.05, 0.08]} /></mesh>
-      {/* furniture: sofa, rug, table, console, pendant */}
-      <mesh position={[0, 0.005, 0.4]} material={mats.lawnDark}><boxGeometry args={[4.2, 0.01, 3]} /></mesh>
-      <group position={[0, 0, 1.9]}>
-        <mesh position={[0, 0.25, 0]} material={mats.stone} castShadow><boxGeometry args={[3.2, 0.5, 1]} /></mesh>
-        <mesh position={[0, 0.6, 0.4]} material={mats.stone} castShadow><boxGeometry args={[3.2, 0.7, 0.25]} /></mesh>
-      </group>
-      <mesh position={[0, 0.2, 0.2]} material={mats.wood} castShadow><cylinderGeometry args={[0.7, 0.7, 0.4, 32]} /></mesh>
-      <mesh position={[-3.2, 0.25, -1.5]} material={mats.terra} castShadow><boxGeometry args={[0.9, 0.5, 0.9]} /></mesh>
-      <mesh position={[4.6, 0.45, 0]} material={mats.teal} castShadow><boxGeometry args={[0.6, 0.9, 3]} /></mesh>
-      <mesh position={[0, 2.4, 0.2]} material={mats.brass}><cylinderGeometry args={[0.35, 0.2, 0.3, 24]} /></mesh>
-      <mesh position={[3.4, 0.4, -3.6]} material={mats.foliage} castShadow><icosahedronGeometry args={[0.5, 0]} /></mesh>
+      <RoomFurniture mats={mats} />
       {/* distant skyline */}
       <mesh position={[0, -24, -60]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[400, 200]} /><meshStandardMaterial color="#D9D2C5" roughness={1} /></mesh>
       <Boxes items={skyline.map(([x, , z, w, h, d]) => [x, h / 2 - 24, z, w, h, d])} material={mats.stone} castShadow={false} />
-      {/* ceiling cove + shelving */}
+      {/* ceiling cove */}
       <mesh position={[0, 2.95, 4.2]} material={mats.brass}><boxGeometry args={[8, 0.04, 0.1]} /></mesh>
-      <group position={[-4.75, 0, 1.5]}>
-        {[0.6, 1.3, 2.0].map((y) => (
-          <mesh key={y} position={[0, y, 0]} material={mats.wood}><boxGeometry args={[0.35, 0.05, 2.6]} /></mesh>
-        ))}
-      </group>
       <pointLight position={[0, 2.6, 0.5]} intensity={6} distance={9} color="#F3D3A1" />
+      <pointLight position={[2.8, 2.2, -2.6]} intensity={3} distance={5} color="#F6D9A8" />
+    </group>
+  );
+}
+
+/**
+ * Furnishing for the hero living room: lounge (sofa, cushions, armchairs, coffee table with books, side tables,
+ * lamps, rug), media wall with timber slats and shelving, dining table with six chairs and pendants, kitchen
+ * island with stools and tall cabinetry, sheer curtains, downlights, potted plants and a furnished balcony.
+ * Deliberately no artwork, figures or decorative statues.
+ */
+function RoomFurniture({ mats }: { mats: Mats }) {
+  const m = useMemo(
+    () => ({
+      fabric: new THREE.MeshStandardMaterial({ color: '#E2D9CB', roughness: 0.95 }),
+      fabricDark: new THREE.MeshStandardMaterial({ color: '#5E6662', roughness: 0.9 }),
+      rug: new THREE.MeshStandardMaterial({ color: '#B9AD98', roughness: 1 }),
+      sheer: new THREE.MeshStandardMaterial({ color: '#F4EFE6', transparent: true, opacity: 0.55, roughness: 1, side: THREE.DoubleSide }),
+      light: new THREE.MeshStandardMaterial({ color: '#FFF4DC', emissive: new THREE.Color('#FFE3B0'), emissiveIntensity: 1.2 }),
+      pot: new THREE.MeshStandardMaterial({ color: '#D9CFC0', roughness: 0.8 }),
+      ceramic: new THREE.MeshStandardMaterial({ color: '#EFE9DF', roughness: 0.4 }),
+      marble: new THREE.MeshStandardMaterial({ color: '#EEEAE3', roughness: 0.25 }),
+    }),
+    [],
+  );
+
+  // Repeated parts, instanced per material
+  const parts = useMemo(() => {
+    const B = (x: number, y: number, z: number, sx: number, sy: number, sz: number): Box => [x, y, z, sx, sy, sz];
+    const diningChairs: Box[] = [];
+    const chairBacks: Box[] = [];
+    [-0.65, 0, 0.65].forEach((dx) => {
+      [-0.75, 0.75].forEach((dz) => {
+        diningChairs.push(B(2.8 + dx, 0.45, -2.6 + dz, 0.42, 0.06, 0.42));
+        chairBacks.push(B(2.8 + dx, 0.72, -2.6 + dz * 1.27, 0.42, 0.5, 0.05));
+      });
+    });
+    const slats: Box[] = Array.from({ length: 22 }, (_, i) => B(-4.9, 1.5, -3.15 + i * 0.15, 0.05, 2.9, 0.08));
+    const stools: Box[] = [3.0, 3.6, 4.2].map((z) => B(2.55, 0.62, z - 0.3, 0.36, 0.06, 0.36));
+    const stoolLegs: Box[] = [3.0, 3.6, 4.2].map((z) => B(2.55, 0.3, z - 0.3, 0.05, 0.6, 0.05));
+    const downlights: Box[] = [];
+    for (let x = -3; x <= 3; x += 2) for (let z = -3; z <= 3; z += 2) downlights.push(B(x, 2.99, z, 0.22, 0.02, 0.22));
+    const books: Box[] = [B(-0.15, 0.43, 0.05, 0.32, 0.05, 0.24), B(-0.12, 0.48, 0.07, 0.28, 0.04, 0.2), B(-4.72, 0.66, 0.4, 0.22, 0.24, 0.5), B(-4.72, 1.36, 1.6, 0.22, 0.26, 0.6)];
+    const cushions: Box[] = [B(-1.1, 0.62, 2.1, 0.45, 0.35, 0.14), B(1.1, 0.62, 2.1, 0.45, 0.35, 0.14), B(-0.4, 0.6, 2.12, 0.4, 0.3, 0.12)];
+    return { diningChairs, chairBacks, slats, stools, stoolLegs, downlights, books, cushions };
+  }, []);
+
+  const plants: [number, number, number][] = [[-4.3, -4.3, 0.55], [4.3, -4.2, 0.6], [-2.9, 2.2, 0.4], [-4.4, -7.1, 0.35], [4.4, -7.1, 0.35]];
+
+  return (
+    <group>
+      {/* Lounge */}
+      <mesh position={[0, 0.006, 0.6]} material={m.rug} receiveShadow><boxGeometry args={[4.6, 0.012, 3.4]} /></mesh>
+      <group position={[0, 0, 1.9]}>
+        <mesh position={[0, 0.22, 0]} material={m.fabric} castShadow><boxGeometry args={[3.2, 0.44, 1]} /></mesh>
+        <mesh position={[0, 0.62, 0.4]} material={m.fabric} castShadow><boxGeometry args={[3.2, 0.62, 0.22]} /></mesh>
+        <mesh position={[-1.55, 0.4, 0]} material={m.fabric} castShadow><boxGeometry args={[0.18, 0.4, 1]} /></mesh>
+        <mesh position={[1.55, 0.4, 0]} material={m.fabric} castShadow><boxGeometry args={[0.18, 0.4, 1]} /></mesh>
+      </group>
+      <Boxes items={parts.cushions} material={mats.terra} />
+      {[-1, 1].map((s) => (
+        <group key={s} position={[s * 2.05, 0, -0.1]} rotation={[0, s * -0.6, 0]}>
+          <mesh position={[0, 0.22, 0]} material={m.fabricDark} castShadow><boxGeometry args={[0.85, 0.44, 0.85]} /></mesh>
+          <mesh position={[0, 0.55, 0.36]} material={m.fabricDark} castShadow><boxGeometry args={[0.85, 0.5, 0.14]} /></mesh>
+        </group>
+      ))}
+      <mesh position={[0, 0.2, 0.2]} material={mats.wood} castShadow><cylinderGeometry args={[0.7, 0.7, 0.4, 32]} /></mesh>
+      <mesh position={[0.3, 0.47, 0.35]} material={m.ceramic} castShadow><cylinderGeometry args={[0.16, 0.1, 0.12, 20]} /></mesh>
+      <Boxes items={parts.books} material={mats.teal} />
+      {[-1.95, 1.95].map((x) => (
+        <group key={x} position={[x, 0, 2.0]}>
+          <mesh position={[0, 0.25, 0]} material={mats.wood} castShadow><cylinderGeometry args={[0.22, 0.22, 0.5, 20]} /></mesh>
+          <mesh position={[0, 0.62, 0]} material={mats.brass}><cylinderGeometry args={[0.03, 0.06, 0.25, 12]} /></mesh>
+          <mesh position={[0, 0.85, 0]} material={m.light}><cylinderGeometry args={[0.13, 0.17, 0.2, 20]} /></mesh>
+        </group>
+      ))}
+      {/* floor lamp */}
+      <mesh position={[-2.7, 0.02, 1.0]} material={mats.brass}><cylinderGeometry args={[0.18, 0.18, 0.04, 20]} /></mesh>
+      <mesh position={[-2.7, 0.8, 1.0]} material={mats.brass}><cylinderGeometry args={[0.02, 0.02, 1.6, 8]} /></mesh>
+      <mesh position={[-2.7, 1.65, 1.0]} material={m.light}><cylinderGeometry args={[0.18, 0.24, 0.3, 20]} /></mesh>
+
+      {/* Media wall: timber slats, low console, open shelving with vases and books */}
+      <Boxes items={parts.slats} material={mats.wood} castShadow={false} />
+      <mesh position={[-4.7, 0.25, -1.4]} material={mats.teal} castShadow><boxGeometry args={[0.45, 0.5, 2.6]} /></mesh>
+      <group position={[-4.72, 0, 1.0]}>
+        {[0.52, 1.22, 1.92].map((y) => (
+          <mesh key={y} position={[0, y, 0]} material={mats.wood}><boxGeometry args={[0.4, 0.05, 2.2]} /></mesh>
+        ))}
+        <mesh position={[0, 0.7, -0.6]} material={m.ceramic}><cylinderGeometry args={[0.1, 0.08, 0.3, 16]} /></mesh>
+        <mesh position={[0, 1.38, 0.4]} material={mats.terra}><sphereGeometry args={[0.12, 16, 12]} /></mesh>
+        <mesh position={[0, 2.1, -0.3]} material={m.ceramic}><cylinderGeometry args={[0.07, 0.12, 0.32, 16]} /></mesh>
+      </group>
+
+      {/* Dining */}
+      <mesh position={[2.8, 0.74, -2.6]} material={m.marble} castShadow><boxGeometry args={[2.0, 0.05, 1.0]} /></mesh>
+      <mesh position={[2.8, 0.37, -2.6]} material={mats.teal} castShadow><boxGeometry args={[0.2, 0.72, 0.7]} /></mesh>
+      <Boxes items={parts.diningChairs} material={mats.wood} />
+      <Boxes items={parts.chairBacks} material={mats.wood} />
+      {[2.25, 3.35].map((x) => (
+        <group key={x} position={[x, 0, -2.6]}>
+          <mesh position={[0, 2.5, 0]} material={mats.brass}><cylinderGeometry args={[0.005, 0.005, 1, 4]} /></mesh>
+          <mesh position={[0, 1.95, 0]} material={m.light}><sphereGeometry args={[0.14, 20, 14]} /></mesh>
+        </group>
+      ))}
+      <mesh position={[2.8, 0.82, -2.6]} material={m.ceramic}><cylinderGeometry args={[0.2, 0.12, 0.1, 20]} /></mesh>
+
+      {/* Kitchen: island with stools, tall cabinetry along the stone wall */}
+      <mesh position={[3.2, 0.46, 3.3]} material={mats.wood} castShadow><boxGeometry args={[0.9, 0.92, 2.2]} /></mesh>
+      <mesh position={[3.15, 0.94, 3.3]} material={m.marble}><boxGeometry args={[1.1, 0.05, 2.4]} /></mesh>
+      <Boxes items={parts.stools} material={mats.teal} />
+      <Boxes items={parts.stoolLegs} material={mats.brass} castShadow={false} />
+      <mesh position={[4.68, 1.2, 3.0]} material={mats.slab} castShadow><boxGeometry args={[0.6, 2.4, 3.6]} /></mesh>
+      <mesh position={[4.37, 1.2, 3.0]} material={mats.brass}><boxGeometry args={[0.02, 2.2, 0.02]} /></mesh>
+
+      {/* Sheer curtains at the window edges, downlights */}
+      {[-4.55, 4.55].map((x) => (
+        <mesh key={x} position={[x, 1.5, -4.85]} material={m.sheer}><boxGeometry args={[0.8, 2.95, 0.04]} /></mesh>
+      ))}
+      <mesh position={[0, 2.98, -4.85]} material={mats.slab}><boxGeometry args={[10, 0.08, 0.14]} /></mesh>
+      <Boxes items={parts.downlights} material={m.light} castShadow={false} />
+
+      {/* Balcony: two lounge chairs, side table, planters along the rail */}
+      {[-3.4, 3.4].map((x) => (
+        <group key={x} position={[x, 0, -6.3]} rotation={[0, x > 0 ? 0.3 : -0.3, 0]}>
+          <mesh position={[0, 0.2, 0]} material={mats.wood} castShadow><boxGeometry args={[0.7, 0.12, 0.75]} /></mesh>
+          <mesh position={[0, 0.35, 0.05]} material={m.fabric}><boxGeometry args={[0.66, 0.12, 0.66]} /></mesh>
+          <mesh position={[0, 0.55, 0.36]} material={m.fabric}><boxGeometry args={[0.66, 0.4, 0.1]} /></mesh>
+        </group>
+      ))}
+      <mesh position={[-2.6, 0.25, -6.0]} material={mats.brass}><cylinderGeometry args={[0.22, 0.22, 0.5, 20]} /></mesh>
+      <mesh position={[0, 0.2, -7.55]} material={mats.concrete}><boxGeometry args={[8, 0.4, 0.3]} /></mesh>
+
+      {/* Potted plants */}
+      {plants.map(([x, z, s]) => (
+        <group key={`${x}${z}`} position={[x, 0, z]}>
+          <mesh position={[0, 0.25 * s * 2, 0]} material={m.pot} castShadow><cylinderGeometry args={[0.22 * s * 2, 0.17 * s * 2, 0.5 * s * 2, 16]} /></mesh>
+          <mesh position={[0, 1.15 * s * 2, 0]} material={mats.foliage} castShadow><icosahedronGeometry args={[0.4 * s * 2, 1]} /></mesh>
+        </group>
+      ))}
+      <mesh position={[0, 0.48, -7.55]} material={mats.foliage}><boxGeometry args={[7.8, 0.18, 0.26]} /></mesh>
     </group>
   );
 }
